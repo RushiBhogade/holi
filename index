@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Holi My Love ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background: linear-gradient(135deg,#ff4e9b,#ffcc00,#7b2ff7);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  position:relative;
+}
+
+.container{
+  padding:20px;
+  max-width:500px;
+}
+
+h1{
+  font-size:2.2rem;
+  margin-bottom:15px;
+  animation:fadeIn 2s ease-in-out;
+}
+
+p{
+  font-size:1rem;
+  margin-bottom:25px;
+  opacity:0.9;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  font-size:1rem;
+  cursor:pointer;
+  background:white;
+  color:#ff2e63;
+  font-weight:600;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+  transition:0.3s ease;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+.love-message{
+  margin-top:25px;
+  background:white;
+  color:#7b2ff7;
+  padding:20px;
+  border-radius:20px;
+  display:none;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  animation:pop 0.8s ease;
+}
+
+.color-splash{
+  position:absolute;
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  opacity:0.7;
+  animation:splash 3s linear forwards;
+}
+
+@keyframes splash{
+  0%{transform:scale(0);opacity:1;}
+  100%{transform:scale(6);opacity:0;}
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(-20px);} 
+  to{opacity:1;transform:translateY(0);} 
+}
+
+@keyframes pop{
+  0%{transform:scale(0);} 
+  100%{transform:scale(1);} 
+}
+
+.footer{
+  position:absolute;
+  bottom:10px;
+  font-size:0.8rem;
+  opacity:0.8;
+}
+
+@media(max-width:480px){
+  h1{font-size:1.8rem;}
+  p{font-size:0.9rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Happy Holi My Love 🌸</h1>
+
+  <button onclick="showLove()">Tap For Surprise 🎁</button>
+  <div class="love-message" id="loveBox">
+    You are the most beautiful color in my life. ❤️  
+    I know you wanted to play Holi in a big, grand way.  
+    So this is my promise to you — next Holi, wherever you want, however grand you imagine… I will make it happen for you. 🌈✨  
+    That day will be full of colors, madness, laughter and only happiness. 💕
+  </div>
+</div>
+
+<div class="footer">Made only for you 💕</div>
+
+<script>
+function showLove(){
+  document.getElementById('loveBox').style.display='block';
+  createSplash();
+}
+
+function createSplash(){
+  for(let i=0;i<6;i++){
+    let splash=document.createElement('div');
+    splash.classList.add('color-splash');
+    splash.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    splash.style.left=Math.random()*100+'%';
+    splash.style.top=Math.random()*100+'%';
+    document.body.appendChild(splash);
+    setTimeout(()=>{splash.remove();},3000);
+  }
+}
+
+setInterval(createSplash,1500);
+</script>
+
+</body>
+</html>
